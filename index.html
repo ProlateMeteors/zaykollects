@@ -68,6 +68,7 @@
   .split img{width:100%;aspect-ratio:1/1;object-fit:cover}
   .split .btn{margin-top:32px}
   .split img.tall{aspect-ratio:3/4}
+  .split img.poster{aspect-ratio:auto;object-fit:contain}
   @media(min-width:821px){.split.rev>img{order:2}}
 
   .services{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--line)}
@@ -184,7 +185,7 @@
 
 <section id="breakfast">
   <div class="wrap split">
-    <img class="tall" src="images/breakfast-juice.jpg" alt="ZayKollects breakfast and freshly squeezed orange juice" loading="lazy">
+    <img class="poster" src="images/breakfast-juice.jpg" alt="ZayKollects breakfast and freshly squeezed orange juice" loading="lazy">
     <div>
       <p class="label">Breakfast</p>
       <h2>Fresh. Natural. Made for you.</h2>
