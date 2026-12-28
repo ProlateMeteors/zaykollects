@@ -95,6 +95,20 @@
   .info-grid strong{color:var(--text);font-weight:400}
   .map{width:100%;height:300px;border:0;margin-top:18px;filter:grayscale(1) invert(.92) contrast(.9)}
 
+  .score{display:flex;flex-direction:column;align-items:center;margin:8px 0 56px}
+  .score b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3.4rem,8vw,5rem);color:var(--gold);line-height:1}
+  .stars{color:var(--gold);letter-spacing:.18em;font-size:1.05rem;margin-top:10px}
+  .score small{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .reviews{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:left;margin-bottom:48px}
+  .review{border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column}
+  .review .stars{font-size:.85rem;margin:0 0 16px}
+  .review blockquote{font-size:.95rem;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+  .review.open blockquote{display:block}
+  .review button{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--line);color:var(--gold);font:400 .72rem Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:0 0 3px;margin-top:14px;cursor:pointer}
+  .review button:hover{color:var(--gold2)}
+  .review footer{border:0;padding:0;margin-top:auto;padding-top:22px;text-align:left;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+  .review footer span{display:block;letter-spacing:.1em;text-transform:none;color:var(--muted);margin-top:4px}
+
   footer{border-top:1px solid var(--line);padding:56px 0 40px;text-align:center;color:var(--muted);font-size:.8rem}
   footer img{width:64px;margin:0 auto 18px}
   footer p+p{margin-top:6px}
@@ -115,6 +129,7 @@
       <a href="#chef">The Chef</a>
       <a href="#services">Services</a>
       <a href="#private-dining">Private Dining</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
       <a class="btn" href="https://wa.me/27731328547" target="_blank" rel="noopener">Order</a>
     </nav>
@@ -242,6 +257,16 @@
   </div>
 </section>
 
+<section id="reviews">
+  <div class="wrap center">
+    <p class="label">Reviews</p>
+    <h2>What our guests say</h2>
+    <div class="score"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small>26 reviews on Google</small></div>
+    <div class="reviews" id="revlist"></div>
+    <a class="btn" href="https://www.google.com/maps/place/ZayKollects/@-24.3229543,29.472398,17z/data=!4m8!3m7!1s0x1ec1273431bfc50b:0x10affccc38745bf1!8m2!3d-24.3229543!4d29.472398!9m1!1b1!16s%2Fg%2F11mdz7q2d_" target="_blank" rel="noopener">Read all reviews on Google</a>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <p class="label">Visit &amp; Order</p>
@@ -280,6 +305,19 @@
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
 </a>
 
+<script>{
+const R=[
+["Nhlakanipho N.","Mmmmmh Zaykollects offers some of the most delicious and well-prepared meals I’ve had in a long time. The food is always fresh, full of flavor, and beautifully presented. Every dish is clearly made with care, perfectly seasoned, and satisfying. Portions are generous, and the menu has something for everyone.\n\nWhether it’s a quick bite or a full meal, Zaykollects consistently delivers on taste and quality. Highly recommended for anyone looking for a reliable spot for great food that truly hits the mark!"],
+["Whitney M.","My tongue is still dancing ... Hubby took me there for birthday home cooked dine in.... Bonus for the rain 😘😘😘I loved everything about this place..."],
+["Mingy T.","Amazing Experience\n\nI recently had the pleasure of dining at Zaykollects, and I must say, it was an exceptional experience from start to finish! The food was absolutely delicious, and I loved the variety of options on the menu.\n\nThe atmosphere and ambiance were top-notch - the decor was modern, and the music was perfectly balanced. The service was also outstanding - our server was attentive, friendly, and knowledgeable about the menu.\n\nOne of the things that really stood out to me was the value for money. The prices were very reasonable, especially considering the quality of the food and the service.\n\nOverall, I would highly recommend Zaykollects to anyone looking for a great dining experience. I'll definitely be back!\n\n*Rating:* 5/5 stars"],
+["Winnie M.","The food was mouth watering, very delicious and the place is so calm, cool and perfect."],
+["Luzett M.","The food and drinks were amazing. Definitely coming back!!"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('revlist');
+list.innerHTML=R.map(([n,t])=>`<figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${esc(t)}</blockquote><button type="button" hidden>Read more</button><footer>${esc(n)}<span>Google review</span></footer></figure>`).join('');
+list.querySelectorAll('.review').forEach(r=>{const q=r.querySelector('blockquote'),b=r.querySelector('button');if(q.scrollHeight>q.clientHeight+2){b.hidden=false;b.onclick=()=>{const o=r.classList.toggle('open');b.textContent=o?'Show less':'Read more'}}});
+}</script>
 <script>{document.getElementById('yr').textContent=new Date().getFullYear();}</script>
 </body>
 </html>
