@@ -68,6 +68,7 @@
   .split img{width:100%;aspect-ratio:1/1;object-fit:cover}
   .split .btn{margin-top:32px}
   .split img.tall{aspect-ratio:3/4}
+  .split img.poster{aspect-ratio:auto;object-fit:contain}
   @media(min-width:821px){.split.rev>img{order:2}}
 
   .services{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--line)}
@@ -85,6 +86,12 @@
   .date b{display:block;font-family:"Cormorant Garamond",serif;font-size:3rem;font-weight:500;color:var(--gold);line-height:1}
   .date span{font-size:.72rem;letter-spacing:.3em;color:var(--muted)}
   .event .info{max-width:380px;text-align:left}
+  .ev-list{list-style:none;font-size:.93rem;color:var(--muted);margin-bottom:22px}
+  .ev-list li{padding:6px 0;border-bottom:1px solid var(--line)}
+  .ev-list strong{color:var(--text);font-weight:400}
+  .past{margin-top:80px;opacity:.6}
+  .past .event{margin-top:24px}
+  .past .date b{font-size:2.2rem}
 
   .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px;margin-top:20px}
   .info-grid h3{margin-bottom:14px}
@@ -178,7 +185,7 @@
 
 <section id="breakfast">
   <div class="wrap split">
-    <img class="tall" src="images/breakfast-juice.jpg" alt="ZayKollects breakfast and freshly squeezed orange juice" loading="lazy">
+    <img class="poster" src="images/breakfast-juice.jpg" alt="ZayKollects breakfast and freshly squeezed orange juice" loading="lazy">
     <div>
       <p class="label">Breakfast</p>
       <h2>Fresh. Natural. Made for you.</h2>
@@ -247,11 +254,26 @@
     <p class="label">Coming Up</p>
     <h2>Events</h2>
     <div class="event">
-      <div class="date"><b>20</b><span>DEC</span></div>
+      <div class="date"><b>14</b><span>FEB</span></div>
       <div class="info">
-        <h3>Friendmas</h3>
-        <p class="muted" style="margin:6px 0 18px">A festive Christmas celebration with friends, food and good company. Spaces are limited.</p>
-        <a class="btn" href="https://wa.me/27731328547?text=Hi%20ZayKollects%2C%20I%27d%20like%20tickets%20for%20Friendmas." target="_blank" rel="noopener">Get tickets</a>
+        <h3>Valentine&rsquo;s Day</h3>
+        <p class="muted" style="margin:6px 0 14px">Dine, love, celebrate. An unforgettable dining experience for you and your loved one.</p>
+        <ul class="ev-list">
+          <li><strong>Couples package, R1,000:</strong> starter, main course and dessert</li>
+          <li><strong>Individual buffet:</strong> R500 per person</li>
+          <li><strong>14 February 2027, 1 PM &ndash; 5 PM</strong> at Zone F Main Street</li>
+        </ul>
+        <a class="btn" href="https://wa.me/27731328547?text=Hi%20ZayKollects%2C%20I%27d%20like%20to%20book%20a%20seat%20for%20Valentine%27s%20Day." target="_blank" rel="noopener">Book your seat</a>
+      </div>
+    </div>
+    <div class="past">
+      <p class="label">Past Events</p>
+      <div class="event">
+        <div class="date"><b>20</b><span>DEC 2026</span></div>
+        <div class="info">
+          <h3>Friendmas</h3>
+          <p class="muted" style="margin-top:6px">A festive Christmas celebration with friends, food and good company.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -276,7 +298,7 @@
         <h3>Contact</h3>
         <p>Main Street, Zone F, Lebowakgomo, 0737<br>Next to Trinity Day Centre</p>
         <p><strong>Call or WhatsApp</strong><br><a href="tel:+27731328547">073 132 8547</a> &nbsp;/&nbsp; <a href="tel:+27780331959">078 033 1959</a></p>
-        <iframe class="map" loading="lazy" title="Map to ZayKollects" src="https://www.google.com/maps?q=Zone+F,+Lebowakgomo,+0737,+South+Africa&output=embed"></iframe>
+        <iframe class="map" loading="lazy" title="Map to ZayKollects" src="https://www.google.com/maps?q=ZayKollects,+Main+St,+Lebowakgomo-F,+0737&z=17&output=embed"></iframe>
       </div>
       <div>
         <h3>Delivery</h3>
@@ -311,7 +333,8 @@ const R=[
 ["Whitney M.","My tongue is still dancing ... Hubby took me there for birthday home cooked dine in.... Bonus for the rain 😘😘😘I loved everything about this place..."],
 ["Mingy T.","Amazing Experience\n\nI recently had the pleasure of dining at Zaykollects, and I must say, it was an exceptional experience from start to finish! The food was absolutely delicious, and I loved the variety of options on the menu.\n\nThe atmosphere and ambiance were top-notch - the decor was modern, and the music was perfectly balanced. The service was also outstanding - our server was attentive, friendly, and knowledgeable about the menu.\n\nOne of the things that really stood out to me was the value for money. The prices were very reasonable, especially considering the quality of the food and the service.\n\nOverall, I would highly recommend Zaykollects to anyone looking for a great dining experience. I'll definitely be back!\n\n*Rating:* 5/5 stars"],
 ["Winnie M.","The food was mouth watering, very delicious and the place is so calm, cool and perfect."],
-["Luzett M.","The food and drinks were amazing. Definitely coming back!!"]
+["Luzett M.","The food and drinks were amazing. Definitely coming back!!"],
+["Ofentse C.","What a lovely place, the host was welcoming and sweet, definitely coming back next year!"]
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=document.getElementById('revlist');
